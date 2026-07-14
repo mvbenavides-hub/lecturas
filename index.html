@@ -1,0 +1,573 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1a7a3f;
+    --verde-claro: #2db362;
+    --amarillo: #f5c518;
+    --blanco: #f8f9fa;
+    --texto: #1a1a2e;
+    --gris: #6c757d;
+    --sombra: 0 4px 16px rgba(0,0,0,0.10);
+  }
+
+  body { font-family: 'Nunito', sans-serif; background: transparent; }
+
+  #app {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 0 2rem;
+  }
+
+  .header {
+    background: var(--verde);
+    border-radius: 0 0 24px 24px;
+    padding: 1.2rem 1.5rem 1.5rem;
+    color: white;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '🥅';
+    font-size: 80px;
+    position: absolute;
+    right: 12px;
+    top: -8px;
+    opacity: 0.18;
+  }
+
+  .header h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    color: var(--amarillo);
+    margin-bottom: 2px;
+  }
+
+  .header p {
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  .estrellas {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .estrella-badge {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: var(--amarillo);
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--verde);
+    padding: 0 1.2rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lecturas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .lectura-card {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid #e0e0e0;
+    padding: 14px 14px 12px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lectura-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--verde-claro);
+    box-shadow: var(--sombra);
+  }
+
+  .lectura-card .emoji {
+    font-size: 28px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .lectura-card .tipo-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    padding: 2px 7px;
+    margin-bottom: 6px;
+    display: inline-block;
+  }
+
+  .tipo-historia { background: #fff3cd; color: #856404; }
+  .tipo-tecnica { background: #d1ecf1; color: #0c5460; }
+  .tipo-curiosidad { background: #f8d7da; color: #721c24; }
+  .tipo-record { background: #d4edda; color: #155724; }
+
+  .lectura-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .lectura-card .dificultad {
+    font-size: 11px;
+    color: var(--gris);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .d1 { background: #28a745; }
+  .d2 { background: #ffc107; }
+  .d3 { background: #dc3545; }
+
+  /* Vista de lectura */
+  #vista-lectura {
+    display: none;
+    padding: 0 1.2rem;
+  }
+
+  .btn-volver {
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .articulo-header {
+    background: var(--verde);
+    border-radius: 14px;
+    padding: 1.2rem;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .articulo-header .badge-tipo {
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--texto);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .articulo-header h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--amarillo);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .articulo-header p {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  .texto-lectura {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid #e0e0e0;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--texto);
+  }
+
+  .texto-lectura p { margin-bottom: 0.8rem; }
+  .texto-lectura p:last-child { margin-bottom: 0; }
+
+  .palabra-clave {
+    background: #fff3cd;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-weight: 700;
+    color: #856404;
+  }
+
+  /* Quiz */
+  .quiz-box {
+    background: #f0f9f4;
+    border-radius: 14px;
+    border: 1.5px solid var(--verde-claro);
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-box h4 {
+    font-family: 'Bangers', cursive;
+    font-size: 17px;
+    color: var(--verde);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+
+  .pregunta { margin-bottom: 1rem; }
+
+  .pregunta p {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 6px;
+  }
+
+  .opciones { display: flex; flex-direction: column; gap: 5px; }
+
+  .opcion-btn {
+    background: white;
+    border: 1.5px solid #dee2e6;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    color: var(--texto);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.1s;
+  }
+
+  .opcion-btn:hover { border-color: var(--verde-claro); background: #f0f9f4; }
+  .opcion-btn.correcto { background: #d4edda; border-color: #28a745; color: #155724; font-weight: 700; }
+  .opcion-btn.incorrecto { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+  .opcion-btn:disabled { cursor: default; }
+
+  .resultado-quiz {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    display: none;
+  }
+  .resultado-quiz.bien { background: #d4edda; color: #155724; }
+  .resultado-quiz.mal { background: #fff3cd; color: #856404; }
+
+  .btn-ia {
+    width: 100%;
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.5rem;
+  }
+
+  .progreso-bar {
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    height: 6px;
+    margin-top: 10px;
+  }
+  .progreso-fill {
+    background: var(--amarillo);
+    border-radius: 10px;
+    height: 6px;
+    transition: width 0.4s;
+  }
+
+  .lecturas-menu { display: block; }
+</style>
+
+<div id="app">
+  <div class="header">
+    <h1>⚽ ZONA PORTEROS</h1>
+    <p>Lecturas de fútbol para convertirte en el mejor arquero</p>
+    <div class="estrellas">
+      <span class="estrella-badge">⭐ <span id="estrellas-count">0</span> estrellas</span>
+      <span class="estrella-badge">📖 <span id="leidos-count">0</span>/<span id="total-count">0</span> leídas</span>
+    </div>
+    <div class="progreso-bar"><div class="progreso-fill" id="barra-progreso" style="width:0%"></div></div>
+  </div>
+
+  <div id="lecturas-menu">
+    <div class="section-title">🧤 Elige tu lectura</div>
+    <div class="lecturas-grid" id="grid-lecturas"></div>
+  </div>
+
+  <div id="vista-lectura">
+    <button class="btn-volver" onclick="volverMenu()">← Volver al menú</button>
+    <div class="articulo-header">
+      <div class="badge-tipo" id="art-tipo"></div>
+      <h2 id="art-titulo"></h2>
+      <p id="art-subtitulo"></p>
+    </div>
+    <div class="texto-lectura" id="art-texto"></div>
+    <div class="quiz-box" id="quiz-container">
+      <h4>🎯 ¿Entendiste la lectura?</h4>
+      <div id="preguntas-container"></div>
+      <div class="resultado-quiz" id="resultado-quiz"></div>
+      <button class="btn-ia" onclick="pedirMasLecturas()" style="display:none" id="btn-mas">✨ Quiero otra lectura similar ↗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LECTURAS = [
+  {
+    id: 1,
+    emoji: "🧤",
+    titulo: "Lev Yashin: El Hombre Araña",
+    subtitulo: "La leyenda soviética que cambió el arco para siempre",
+    tipo: "historia",
+    tipoBadge: "tipo-historia",
+    tipoNombre: "Historia",
+    dificultad: 1,
+    texto: `<p>Lev Yashin es considerado el <span class="palabra-clave">mejor portero de la historia</span> del fútbol. Nació en Rusia en 1929 y jugó casi toda su carrera en el Dinamo de Moscú.</p>
+<p>Lo que hacía especial a Yashin no era solo que atajaba muy bien, sino que <span class="palabra-clave">inventó una nueva forma de jugar</span> de portero. Antes de él, los arqueros solo se quedaban parados en la línea del arco. ¡Yashin salía a buscar el balón, organizaba a sus defensas y usaba todo el área!</p>
+<p>Sus rivales le pusieron el apodo de <span class="palabra-clave">"El Hombre Araña"</span> porque sus brazos largos y su ropa negra hacían que pareciera que llenaba todo el arco. También le decían "El Zar Negro".</p>
+<p>En su carrera atajó más de <span class="palabra-clave">150 penales</span> y ganó el Balón de Oro en 1963, el único portero en toda la historia en ganarlo. ¡Todo un campeón!</p>`,
+    preguntas: [
+      { p: "¿De qué país era Lev Yashin?", ops: ["Brasil", "Rusia", "Alemania", "Italia"], r: 1 },
+      { p: "¿Cuál fue su apodo más famoso?", ops: ["El Tigre", "El Muro", "El Hombre Araña", "El Pulpo"], r: 2 },
+      { p: "¿Qué premio ganó en 1963?", ops: ["Copa del Mundo", "Balón de Oro", "Bota de Oro", "Premio Yashin"], r: 1 }
+    ]
+  },
+  {
+    id: 2,
+    emoji: "⚡",
+    titulo: "El achique: salir o quedarse",
+    subtitulo: "Técnica esencial que todo portero debe dominar",
+    tipo: "tecnica",
+    tipoBadge: "tipo-tecnica",
+    tipoNombre: "Técnica",
+    dificultad: 2,
+    texto: `<p>Una de las habilidades más difíciles para un portero es saber cuándo <span class="palabra-clave">salir a achicar el ángulo</span>. ¿Qué significa esto? Es salir hacia adelante para que el atacante tenga menos espacio para meter el gol.</p>
+<p>Imagina que un delantero viene corriendo hacia ti. Si te quedas parado en la línea del arco, el atacante tiene <span class="palabra-clave">toda la portería para elegir</span> dónde disparar. Pero si avanzas unos pasos, cubres mucho más espacio y el disparo es más difícil.</p>
+<p>Para hacer un buen achique hay que tener en cuenta tres cosas importantes: la <span class="palabra-clave">posición del balón</span>, la velocidad del rival, y calcular bien cuánto salir. ¡Si sales demasiado, el atacante puede pichicatearte por encima!</p>
+<p>Los grandes porteros como Buffon o Neuer salían mucho de su área. Neuer incluso le pusieron el apodo de <span class="palabra-clave">"portero libero"</span> porque jugaba casi como un defensa más.</p>`,
+    preguntas: [
+      { p: "¿Qué significa 'achicar el ángulo'?", ops: ["Pegar más fuerte", "Salir hacia adelante para cubrir más espacio", "Quedarse en la línea", "Tirar al suelo"], r: 1 },
+      { p: "¿A qué portero le llaman 'portero libero'?", ops: ["Buffon", "Casillas", "Neuer", "De Gea"], r: 2 }
+    ]
+  },
+  {
+    id: 3,
+    emoji: "🏆",
+    titulo: "Iker Casillas: el Señor Dedos de Oro",
+    subtitulo: "El portero campeón del mundo con España",
+    tipo: "historia",
+    tipoBadge: "tipo-historia",
+    tipoNombre: "Historia",
+    dificultad: 1,
+    texto: `<p>Iker Casillas debutó en el Real Madrid con solo <span class="palabra-clave">16 años</span>. Desde pequeño, todo el mundo sabía que tenía un talento enorme para atajar. Sus manos parecían tener imán para el balón.</p>
+<p>Casillas ganó todo lo que se puede ganar en el fútbol: dos Eurocopas con España, una <span class="palabra-clave">Copa del Mundo en 2010</span>, tres Ligas de Campeones con el Real Madrid y muchos títulos más.</p>
+<p>Pero la historia más emocionante de Casillas es la final del Mundial de 2010 en Sudáfrica. España jugaba contra Holanda. El partido terminó <span class="palabra-clave">sin goles</span> en el tiempo normal. En la prórroga, Casillas realizó varias paradas increíbles que salvaron a España. Luego, Andrés Iniesta metió el gol de la victoria. ¡Campeones del mundo!</p>
+<p>Casillas fue elegido <span class="palabra-clave">cinco veces</span> el mejor portero del mundo. Muchos lo consideran el mejor guardameta español de todos los tiempos.</p>`,
+    preguntas: [
+      { p: "¿A qué edad debutó Casillas en el Real Madrid?", ops: ["14 años", "16 años", "18 años", "20 años"], r: 1 },
+      { p: "¿Qué ganó España en el Mundial 2010?", ops: ["Subcampeón", "Tercer lugar", "Campeón del mundo", "No clasificó"], r: 2 },
+      { p: "¿Cuántas veces fue elegido mejor portero del mundo?", ops: ["Dos", "Tres", "Cuatro", "Cinco"], r: 3 }
+    ]
+  },
+  {
+    id: 4,
+    emoji: "🖐️",
+    titulo: "¿Cómo atrapar un penal?",
+    subtitulo: "Trucos y secretos para detener disparos desde los doce pasos",
+    tipo: "tecnica",
+    tipoBadge: "tipo-tecnica",
+    tipoNombre: "Técnica",
+    dificultad: 2,
+    texto: `<p>Los penales son uno de los momentos más emocionantes del fútbol. El portero tiene solo una fracción de segundo para decidir hacia dónde tirarse. ¡Y debe adivinar antes de que el jugador dispare!</p>
+<p>Los guardametas profesionales usan varios trucos. Uno de ellos es <span class="palabra-clave">leer el lenguaje del cuerpo</span>: la mirada del jugador, cómo pone el pie de apoyo y cómo inclina el cuerpo pueden dar pistas sobre el lado al que va a disparar.</p>
+<p>Otro secreto es el <span class="palabra-clave">efecto psicológico</span>. Los porteros como Buffon o Alisson se mueven, hablan y hacen gestos para poner nerviosos a los pateadores. ¡Un jugador nervioso comete errores!</p>
+<p>También existe la táctica de <span class="palabra-clave">quedarse parado hasta el último momento</span>. Si el portero no se tira antes de que el jugador dispare, obliga al pateador a elegir una esquina concreta. ¡Así el portero puede reaccionar al disparo!</p>
+<p>En los mundiales, algunos porteros estudian videos de los rivales para saber a qué lado suelen disparar. La preparación es parte del secreto.</p>`,
+    preguntas: [
+      { p: "¿Qué significa 'leer el lenguaje del cuerpo' del pateador?", ops: ["Leerle la mente", "Observar cómo se mueve para adivinar el disparo", "Hablarle antes del penal", "Correr antes del tiro"], r: 1 },
+      { p: "¿Para qué sirve quedarse parado hasta el último momento?", ops: ["Para asustarlo", "Para obligar al pateador a elegir una esquina y poder reaccionar", "Para ahorrar energía", "Es un error del portero"], r: 1 }
+    ]
+  },
+  {
+    id: 5,
+    emoji: "🌟",
+    titulo: "Récords increíbles de porteros",
+    subtitulo: "Las marcas que parecen imposibles de superar",
+    tipo: "record",
+    tipoBadge: "tipo-record",
+    tipoNombre: "Récord",
+    dificultad: 1,
+    texto: `<p>Los porteros también tienen sus propios récords impresionantes. ¡Aquí van algunos de los más increíbles!</p>
+<p>El portero que más tiempo estuvo sin recibir un gol en la historia del fútbol internacional fue el <span class="palabra-clave">italiano Dino Zoff</span>. Estuvo 1.142 minutos sin que nadie le anotara. ¡Casi 13 partidos seguidos sin goles!</p>
+<p>El portero más alto de la historia en jugar un Mundial fue el <span class="palabra-clave">canadiense Milan Borjan</span>, con 1.96 metros. Pero la altura no lo es todo: René Higuita de Colombia solo medía 1.79 metros y fue famoso por su <span class="palabra-clave">"tiro de escorpión"</span>, una parada acrobática hecha de espaldas con los talones.</p>
+<p>En México, el portero más querido de todos los tiempos es <span class="palabra-clave">Oswaldo Sánchez</span>, "San Oswaldo" para los aficionados del Guadalajara. Fue campeón del mundo sub-17 en 1985 y se convirtió en leyenda de las Chivas.</p>`,
+    preguntas: [
+      { p: "¿Qué portero estuvo más tiempo sin recibir goles a nivel internacional?", ops: ["Buffon", "Dino Zoff", "Casillas", "Neuer"], r: 1 },
+      { p: "¿De qué país es René Higuita, famoso por el 'tiro de escorpión'?", ops: ["México", "Argentina", "Colombia", "Brasil"], r: 2 }
+    ]
+  },
+  {
+    id: 6,
+    emoji: "🧠",
+    titulo: "La mente del portero",
+    subtitulo: "Por qué ser arquero no es solo cuestión de reflejos",
+    tipo: "curiosidad",
+    tipoBadge: "tipo-curiosidad",
+    tipoNombre: "Curiosidad",
+    dificultad: 3,
+    texto: `<p>Mucha gente cree que ser portero es solo cuestión de tener buenos reflejos. ¡Pero están muy equivocados! Ser arquero es uno de los trabajos más <span class="palabra-clave">mentales y complicados</span> del deporte.</p>
+<p>Un portero pasa la mayor parte del partido mirando sin tocar el balón. Esto exige una <span class="palabra-clave">concentración enorme</span>. Si se distrae unos segundos y llega un disparo, puede costarle un gol a su equipo.</p>
+<p>Además, el portero es el jugador que más <span class="palabra-clave">presión psicológica</span> soporta. Si comete un error, normalmente termina en gol. Un delantero puede fallar diez veces y en la undécima meter un gol y ser el héroe. El portero no tiene esa suerte.</p>
+<p>Por eso, los grandes equipos tienen <span class="palabra-clave">psicólogos deportivos</span> que trabajan específicamente con los porteros. Aprender a manejar los errores, olvidar rápido los goles recibidos y mantener la confianza son habilidades que se entrenan igual que atrapar el balón.</p>
+<p>Los mejores porteros del mundo dicen que su fortaleza más importante está en la <span class="palabra-clave">cabeza</span>, no en las manos.</p>`,
+    preguntas: [
+      { p: "Además de reflejos, ¿qué es muy importante para un portero?", ops: ["La velocidad", "La concentración mental", "Ser muy alto", "Tener fuerza en las piernas"], r: 1 },
+      { p: "¿Para qué trabajan los psicólogos deportivos con los porteros?", ops: ["Para que corran más rápido", "Para que aprendan reglas", "Para manejar la presión y los errores", "Para que hablen con árbitros"], r: 2 }
+    ]
+  }
+];
+
+let leidas = new Set();
+let estrellasTotal = 0;
+let lecturaActual = null;
+let respuestasCorrectas = 0;
+
+function init() {
+  document.getElementById('total-count').textContent = LECTURAS.length;
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid-lecturas');
+  grid.innerHTML = '';
+  LECTURAS.forEach(l => {
+    const leida = leidas.has(l.id);
+    const dots = Array(l.dificultad).fill('<span class="dot d' + l.dificultad + '"></span>').join('') +
+      Array(3 - l.dificultad).fill('<span class="dot" style="background:#dee2e6"></span>').join('');
+    const nivel = ['','Fácil','Normal','Difícil'][l.dificultad];
+    grid.innerHTML += `<div class="lectura-card${leida ? ' leida' : ''}" onclick="abrirLectura(${l.id})" style="${leida ? 'border-color:var(--verde-claro);background:#f0f9f4' : ''}">
+      <span class="emoji">${l.emoji}${leida ? ' ✅' : ''}</span>
+      <span class="tipo-badge ${l.tipoBadge}">${l.tipoNombre}</span>
+      <h3>${l.titulo}</h3>
+      <div class="dificultad">${dots} ${nivel}</div>
+    </div>`;
+  });
+}
+
+function abrirLectura(id) {
+  lecturaActual = LECTURAS.find(l => l.id === id);
+  respuestasCorrectas = 0;
+  document.getElementById('lecturas-menu').style.display = 'none';
+  document.getElementById('vista-lectura').style.display = 'block';
+  document.getElementById('art-tipo').textContent = lecturaActual.tipoNombre;
+  document.getElementById('art-titulo').textContent = lecturaActual.titulo;
+  document.getElementById('art-subtitulo').textContent = lecturaActual.subtitulo;
+  document.getElementById('art-texto').innerHTML = lecturaActual.texto;
+  renderQuiz();
+  document.getElementById('resultado-quiz').style.display = 'none';
+  document.getElementById('btn-mas').style.display = 'none';
+}
+
+function renderQuiz() {
+  const c = document.getElementById('preguntas-container');
+  c.innerHTML = '';
+  lecturaActual.preguntas.forEach((q, qi) => {
+    let ops = q.ops.map((o, oi) =>
+      `<button class="opcion-btn" onclick="responder(${qi}, ${oi})" id="op-${qi}-${oi}">${o}</button>`
+    ).join('');
+    c.innerHTML += `<div class="pregunta"><p>${qi+1}. ${q.p}</p><div class="opciones">${ops}</div></div>`;
+  });
+}
+
+function responder(qi, oi) {
+  const q = lecturaActual.preguntas[qi];
+  const btns = document.querySelectorAll(`[id^="op-${qi}-"]`);
+  btns.forEach(b => b.disabled = true);
+  document.getElementById(`op-${qi}-${oi}`).classList.add(oi === q.r ? 'correcto' : 'incorrecto');
+  if (oi === q.r) {
+    respuestasCorrectas++;
+    document.getElementById(`op-${qi}-${oi}`).textContent += ' ✓';
+  } else {
+    document.getElementById(`op-${qi}-${q.r}`).classList.add('correcto');
+    document.getElementById(`op-${qi}-${oi}`).textContent += ' ✗';
+  }
+  const respondidas = document.querySelectorAll('.opcion-btn[disabled]').length;
+  const totalOps = lecturaActual.preguntas.reduce((a, p) => a + p.ops.length, 0);
+  const totalPregs = lecturaActual.preguntas.length;
+  const preguntasRespondidas = document.querySelectorAll('.opcion-btn.correcto, .opcion-btn.incorrecto').length;
+  if (preguntasRespondidas >= totalPregs) {
+    const pct = Math.round((respuestasCorrectas / totalPregs) * 100);
+    const res = document.getElementById('resultado-quiz');
+    if (pct >= 67) {
+      res.className = 'resultado-quiz bien';
+      res.textContent = `🏆 ¡Excelente! ${respuestasCorrectas} de ${totalPregs} correctas. ¡Eres un crack!`;
+      if (!leidas.has(lecturaActual.id)) {
+        estrellasTotal += respuestasCorrectas;
+        leidas.add(lecturaActual.id);
+        actualizarProgreso();
+      }
+    } else {
+      res.className = 'resultado-quiz mal';
+      res.textContent = `💪 ${respuestasCorrectas} de ${totalPregs}. ¡Vuelve a leer y lo lograrás!`;
+    }
+    res.style.display = 'block';
+    document.getElementById('btn-mas').style.display = 'block';
+  }
+}
+
+function actualizarProgreso() {
+  document.getElementById('estrellas-count').textContent = estrellasTotal;
+  document.getElementById('leidos-count').textContent = leidas.size;
+  const pct = Math.round((leidas.size / LECTURAS.length) * 100);
+  document.getElementById('barra-progreso').style.width = pct + '%';
+}
+
+function volverMenu() {
+  document.getElementById('lecturas-menu').style.display = 'block';
+  document.getElementById('vista-lectura').style.display = 'none';
+  renderGrid();
+}
+
+function pedirMasLecturas() {
+  sendPrompt('Quiero una nueva lectura sobre ' + lecturaActual.titulo + ' para seguir practicando con el niño. Puede ser una historia más detallada, datos curiosos o técnica relacionada.');
+}
+
+init();
+</script>
